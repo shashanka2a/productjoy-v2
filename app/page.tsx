@@ -610,10 +610,10 @@ const ProcessSection = () => {
 
         {/* Right Content - Timeline */}
         <div ref={ref} className="relative ml-6 lg:ml-0">
-          {/* Animated Beam (trimmed so it starts at step 1 and ends just above step 4 icon) */}
+          {/* Animated Beam (trimmed so it starts at step 1 and ends at step 4) */}
           <motion.div
             style={{ scaleY, originY: 0 }}
-            className="absolute left-0 top-12 bottom-20 w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 -translate-x-[1px]"
+            className="absolute left-0 top-12 bottom-[4.75rem] w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 -translate-x-[1px]"
           />
 
           <ProcessStep
