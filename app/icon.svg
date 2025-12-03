@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24">
+  <!-- Lucide-style sparkles icon adapted as favicon -->
+  <rect width="24" height="24" rx="6" fill="url(#pj-gradient)" />
+  <g stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M12 3.5 13.2 7l3.3 1.2L13.2 9.5 12 13l-1.2-3.5L7.5 8.2 10.8 7z" />
+    <path d="M6 14.5 6.7 16.3 8.5 17 6.7 17.7 6 19.5 5.3 17.7 3.5 17 5.3 16.3z" />
+    <path d="M17.5 12.5 18.1 14.1 19.7 14.7 18.1 15.3 17.5 16.9 16.9 15.3 15.3 14.7 16.9 14.1z" />
+  </g>
+  <defs>
+    <linearGradient id="pj-gradient" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EC4899" />
+      <stop offset="1" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+</svg>
+
+
+
