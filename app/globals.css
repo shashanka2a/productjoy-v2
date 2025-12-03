@@ -15,16 +15,3 @@
     background-color: #000;
   }
 }
-
-@layer utilities {
-  .animate-pulse-slow {
-    @apply animate-pulse-slow;
-  }
-
-  .animate-gradient-x {
-    @apply bg-[length:300%_300%] animate-gradient-x;
-  }
-}
-
-
-
