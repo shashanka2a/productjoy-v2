@@ -14,9 +14,9 @@ import {
 const Icons = {
   Logo: () => (
     <img
-      src="/favicon.svg"
+      src="/logo.png"
       alt="ProductJoy logo"
-      className="h-8 w-8 rounded-xl"
+      className="h-8 w-8 rounded-xl object-contain"
     />
   ),
   ChevronRight: () => (
@@ -490,17 +490,14 @@ const ServicesSection = () => {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:items-stretch">
-          {/* Large Item */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:items-stretch">
           <BentoCard
-            className="md:col-span-2"
             title="Product Design & Strategy"
             desc="We craft world-class interfaces that are intuitive, accessible, and delightful. From wireframes to high-fidelity prototypes, we ensure your product looks and feels amazing."
             icon={Icons.Palette}
             color="pink"
           />
 
-          {/* Standard Items */}
           <BentoCard
             title="Full-Stack Development"
             desc="Scalable, secure, and lightning-fast code. We build with the modern stack (Next.js, React, Node) to ensure your product performs at scale."
@@ -515,9 +512,7 @@ const ServicesSection = () => {
             color="purple"
           />
 
-          {/* Wide Bottom Item */}
           <BentoCard
-            className="md:col-span-3"
             title="Rapid Prototyping (MVP)"
             desc="Go from zero to one in weeks, not months. We validate your core hypothesis with a functional MVP that you can put in front of real users."
             icon={Icons.Rocket}
@@ -608,10 +603,10 @@ const ProcessSection = () => {
 
         {/* Right Content - Timeline */}
         <div ref={ref} className="relative ml-6 lg:ml-0">
-          {/* Animated Beam (trimmed so it starts at step 1 and ends at step 4) */}
+          {/* Animated Beam (trimmed so it starts at step 1 and ends just above step 4 icon) */}
           <motion.div
             style={{ scaleY, originY: 0 }}
-            className="absolute left-0 top-12 bottom-12 w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 -translate-x-[1px]"
+            className="absolute left-0 top-12 bottom-20 w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 -translate-x-[1px]"
           />
 
           <ProcessStep
@@ -655,6 +650,7 @@ type Project = {
   status: string;
   type: "marketing" | "fintech" | "web3";
   theme: "red" | "green" | "blue";
+  url: string;
 };
 
 const ImpactCard = ({ project }: { project: Project }) => {
@@ -675,7 +671,10 @@ const ImpactCard = ({ project }: { project: Project }) => {
       : "bg-blue-500/10 text-blue-300 border-blue-500/20";
 
   return (
-    <motion.div
+    <motion.a
+      href={project.url}
+      target="_blank"
+      rel="noreferrer"
       className="group relative rounded-3xl border border-white/10 bg-zinc-950/50 overflow-hidden hover:border-white/20 transition-all duration-500 flex flex-col h-full"
       whileHover={{ y: -5 }}
     >
@@ -791,7 +790,7 @@ const ImpactCard = ({ project }: { project: Project }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </motion.a>
   );
 };
 
@@ -805,7 +804,8 @@ const ImpactSection = () => {
       timeline: "2 Weeks",
       status: "Live site",
       type: "marketing",
-      theme: "red"
+      theme: "red",
+      url: "https://www.adverzeo.online/"
     },
     {
       title: "Payflow",
@@ -815,7 +815,8 @@ const ImpactSection = () => {
       timeline: "1 Month",
       status: "Live app",
       type: "fintech",
-      theme: "green"
+      theme: "green",
+      url: "https://www.payflow.cash/"
     },
     {
       title: "InOrbyt",
@@ -825,7 +826,8 @@ const ImpactSection = () => {
       timeline: "3 Weeks",
       status: "Live platform",
       type: "web3",
-      theme: "blue"
+      theme: "blue",
+      url: "https://inorbyt.club/"
     }
   ];
 
