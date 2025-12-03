@@ -11,6 +11,7 @@ import {
   AnimatePresence
 } from "framer-motion";
 
+import logoImage from "./logo.png";
 import adverzeoImage from "../projects/adverzeo.png";
 import payflowImage from "../projects/payflow.png";
 import inorbytImage from "../projects/inorbyt.png";
@@ -18,10 +19,11 @@ import inorbytImage from "../projects/inorbyt.png";
 // --- Assets & Icons (Phosphor Style & Logos) ---
 const Icons = {
   Logo: () => (
-    <img
-      src="/logo.png"
+    <Image
+      src={logoImage}
       alt="ProductJoy logo"
       className="h-8 w-8 rounded-xl object-contain"
+      priority
     />
   ),
   ChevronRight: () => (
@@ -691,11 +693,8 @@ const ImpactCard = ({ project }: { project: Project }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
 
-        {/* Overlay text */}
+        {/* Overlay label */}
         <div className="relative z-10 h-full flex flex-col justify-end px-6 pb-4">
-          <h4 className="text-lg md:text-xl font-semibold text-white tracking-tight drop-shadow-xl">
-            {subtitle}
-          </h4>
           {type === "marketing" && (
             <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-red-600/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-lg shadow-red-900/40">
               Marketing Experience
