@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from "react";
+import Image, { type StaticImageData } from "next/image";
 import {
   motion,
   useScroll,
@@ -9,6 +10,10 @@ import {
   useMotionTemplate,
   AnimatePresence
 } from "framer-motion";
+
+import adverzeoImage from "../projects/adverzeo.png";
+import payflowImage from "../projects/payflow.png";
+import inorbytImage from "../projects/inorbyt.png";
 
 // --- Assets & Icons (Phosphor Style & Logos) ---
 const Icons = {
@@ -651,17 +656,12 @@ type Project = {
   type: "marketing" | "fintech" | "web3";
   theme: "red" | "green" | "blue";
   url: string;
+  image: StaticImageData;
 };
 
 const ImpactCard = ({ project }: { project: Project }) => {
-  const { title, subtitle, desc, tags, timeline, status, type, theme } = project;
-
-  const headerGradient =
-    theme === "red"
-      ? "from-red-900/40 via-orange-900/20 to-black"
-      : theme === "green"
-      ? "from-emerald-900/40 via-teal-900/20 to-black"
-      : "from-blue-900/40 via-indigo-900/20 to-black";
+  const { title, subtitle, desc, tags, timeline, status, type, theme, image } =
+    project;
 
   const tagBg =
     theme === "red"
@@ -678,42 +678,38 @@ const ImpactCard = ({ project }: { project: Project }) => {
       className="group relative rounded-3xl border border-white/10 bg-zinc-950/50 overflow-hidden hover:border-white/20 transition-all duration-500 flex flex-col h-full"
       whileHover={{ y: -5 }}
     >
-      {/* 1. Preview Area (Simulating the screenshot) */}
-      <div
-        className={`relative h-48 w-full bg-gradient-to-br ${headerGradient} flex items-center justify-center overflow-hidden`}
-      >
-        {/* Abstract Shapes for visuals */}
-        <div
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r ${
-            theme === "red"
-              ? "from-orange-500"
-              : theme === "green"
-              ? "from-emerald-500"
-              : "from-blue-500"
-          } to-white opacity-20 blur-[60px] rounded-full group-hover:scale-125 transition-transform duration-700`}
+      {/* 1. Preview Area (Project screenshot) */}
+      <div className="relative h-48 w-full overflow-hidden">
+        <Image
+          src={image}
+          alt={subtitle}
+          fill
+          sizes="(min-width: 1024px) 33vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          priority={false}
         />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
 
-        {/* Mock UI Text Overlay */}
-        <div className="relative z-10 text-center px-6">
-          <h4 className="text-xl md:text-2xl font-bold text-white tracking-tight drop-shadow-xl">
+        {/* Overlay text */}
+        <div className="relative z-10 h-full flex flex-col justify-end px-6 pb-4">
+          <h4 className="text-lg md:text-xl font-semibold text-white tracking-tight drop-shadow-xl">
             {subtitle}
           </h4>
           {type === "marketing" && (
-            <button className="mt-4 px-4 py-1.5 text-xs bg-red-600/80 text-white rounded-md backdrop-blur-md shadow-lg border border-white/10">
-              Get Started
-            </button>
+            <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-red-600/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-lg shadow-red-900/40">
+              Marketing Experience
+            </span>
           )}
           {type === "fintech" && (
-            <div className="mt-4 flex gap-2 justify-center">
-              <span className="h-2 w-16 bg-emerald-500/50 rounded-full" />{" "}
-              <span className="h-2 w-8 bg-white/20 rounded-full" />
-            </div>
+            <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-emerald-600/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-lg shadow-emerald-900/40">
+              Fintech Platform
+            </span>
           )}
           {type === "web3" && (
-            <div className="mt-4 text-xs font-mono text-blue-200">
-              10K+ Holders • $50M+ Volume
-            </div>
+            <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-blue-600/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-lg shadow-blue-900/40">
+              Web3 Ecosystem
+            </span>
           )}
         </div>
 
@@ -805,7 +801,8 @@ const ImpactSection = () => {
       status: "Live site",
       type: "marketing",
       theme: "red",
-      url: "https://www.adverzeo.online/"
+      url: "https://www.adverzeo.online/",
+      image: adverzeoImage
     },
     {
       title: "Payflow",
@@ -816,7 +813,8 @@ const ImpactSection = () => {
       status: "Live app",
       type: "fintech",
       theme: "green",
-      url: "https://www.payflow.cash/"
+      url: "https://www.payflow.cash/",
+      image: payflowImage
     },
     {
       title: "InOrbyt",
@@ -827,7 +825,8 @@ const ImpactSection = () => {
       status: "Live platform",
       type: "web3",
       theme: "blue",
-      url: "https://inorbyt.club/"
+      url: "https://inorbyt.club/",
+      image: inorbytImage
     }
   ];
 
