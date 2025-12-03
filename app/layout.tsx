@@ -35,9 +35,9 @@ export const metadata: Metadata = {
       "All-in-one design, development, and growth studio for fast-moving startups."
   },
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg"
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg"
   }
 };
 

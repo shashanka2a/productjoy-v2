@@ -13,44 +13,11 @@ import {
 // --- Assets & Icons (Phosphor Style & Logos) ---
 const Icons = {
   Logo: () => (
-    <svg
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M16 2C8.26801 2 2 8.26801 2 16C2 23.732 8.26801 30 16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2Z"
-        fill="url(#paint0_linear)"
-      />
-      <path
-        d="M10 16C10 16 12 12 16 12C20 12 22 16 22 16"
-        stroke="white"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M10 20C10 20 12 22 16 22C20 22 22 20 22 20"
-        stroke="white"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeOpacity="0.5"
-      />
-      <defs>
-        <linearGradient
-          id="paint0_linear"
-          x1="2"
-          y1="2"
-          x2="30"
-          y2="30"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#EC4899" />
-          <stop offset="1" stopColor="#8B5CF6" />
-        </linearGradient>
-      </defs>
-    </svg>
+    <img
+      src="/favicon.svg"
+      alt="ProductJoy logo"
+      className="h-8 w-8 rounded-xl"
+    />
   ),
   ChevronRight: () => (
     <svg
@@ -295,30 +262,9 @@ const SpotlightButton = ({
   );
 };
 
-const GridBackground = () => {
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-      {/* Main Gradient Orb */}
-      <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-purple-600/20 opacity-30 blur-[120px] rounded-full mix-blend-screen animate-pulse-slow" />
-
-      {/* Secondary Orbs */}
-      <div className="absolute top-[20%] left-[10%] w-[400px] h-[400px] bg-pink-600/10 opacity-20 blur-[100px] rounded-full mix-blend-screen" />
-      <div className="absolute bottom-[-10%] right-[10%] w-[500px] h-[500px] bg-blue-600/10 opacity-20 blur-[100px] rounded-full mix-blend-screen" />
-
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-
-      {/* Noise Texture */}
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay" />
-    </div>
-  );
-};
-
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 px-4 overflow-hidden">
-      <GridBackground />
-
+    <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 px-4 overflow-hidden bg-black">
       {/* Content Container */}
       <div className="relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto space-y-10">
         {/* Badge */}
@@ -544,10 +490,10 @@ const ServicesSection = () => {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:items-stretch">
           {/* Large Item */}
           <BentoCard
-            className="md:col-span-2 md:row-span-2"
+            className="md:col-span-2"
             title="Product Design & Strategy"
             desc="We craft world-class interfaces that are intuitive, accessible, and delightful. From wireframes to high-fidelity prototypes, we ensure your product looks and feels amazing."
             icon={Icons.Palette}
@@ -661,11 +607,11 @@ const ProcessSection = () => {
         </div>
 
         {/* Right Content - Timeline */}
-        <div ref={ref} className="relative border-l border-white/10 ml-6 lg:ml-0">
-          {/* Animated Beam */}
+        <div ref={ref} className="relative ml-6 lg:ml-0">
+          {/* Animated Beam (trimmed so it starts at step 1 and ends at step 4) */}
           <motion.div
             style={{ scaleY, originY: 0 }}
-            className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 -translate-x-[1px]"
+            className="absolute left-0 top-12 bottom-12 w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 -translate-x-[1px]"
           />
 
           <ProcessStep
